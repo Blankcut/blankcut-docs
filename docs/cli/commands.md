@@ -140,9 +140,10 @@ Deploy an app. A finished `promote` means the deploy is proposed; check
 ### `blankcut status --app <APP>`
 
 Live status in one view: the latest GitHub Actions run, the deploy's sync and
-health, pod counts and recent warnings, and any pending change, with what it
+health, the version the app is serving (and where a newer build is, when there
+is one), pod counts and recent warnings, and any pending change, with what it
 needs from you (usually nothing). A source that can't be reached comes back
-empty instead of failing the call.
+empty instead of failing the call. See [Is it live?](deploy.md#is-it-live).
 
 ### `blankcut diagnose [--app <APP>]`
 

@@ -175,6 +175,27 @@ failing the whole call. `diagnose` reads the same facts and names the likely
 cause, so you get a reason rather than symptoms. A merged pull request is not a
 deploy; `status` is the honest answer.
 
+Under **Version** (CLI v0.31.0 and later), `status` names the build the app is
+serving. A build that passed isn't live until `Running:` names it. For the few
+minutes in between, the section shows both:
+
+```text
+  Version:
+    Running: 0.4.1-dev.3.g1a2b3c4
+    Newest build: 0.4.1-dev.4.g5d6e7f8 (rolling out)
+```
+
+| After `Newest build` | What it means |
+|---|---|
+| `rolling out` | The build finished and is on its way. New builds usually go live within 10 minutes. |
+| `starting up` | The new version's containers are up and not ready yet. |
+| `not starting; the version above keeps serving` | The new version is failing to become ready. `blankcut diagnose` says why. |
+| `not live yet, later than usual` | It has been more than 15 minutes. Re-run the build for your newest commit, and contact support if that doesn't help. |
+| `not released: releases are on hold` | Blank Cut has paused releases of this app, usually after putting it back on an earlier version. Builds are still recorded and go live when the hold is lifted; contact support to lift it. |
+
+When the newest build is the one serving, the section is a single line ending
+`(the newest build)`. An app that builds more than one image lists each.
+
 Under **Pending changes**, each item says what it means for you. A deploy
 waiting on you says exactly what to do: a secret the app reads isn't set (with
 the command that sets it), or the app's first build hasn't succeeded yet.
