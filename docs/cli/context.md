@@ -66,6 +66,23 @@ two drift, and the database is the one that decides.
 
 ---
 
+## Calling another app
+
+An app accepts connections from inside its own deployment (the app, its Redis,
+its scheduled calls) and from the public internet through its hostname. Nothing
+else reaches it.
+
+So code that calls **another** Blank Cut app, one of your own included, must use
+that app's public `https://` address. An in-cluster address such as
+`<service>.<namespace>.svc.cluster.local` isn't accepted from another app: the
+connection hangs and then times out, which reads like the other app being down
+when it isn't.
+
+The agent guidance in your repository says the same from CLI v0.31.1; run
+`blankcut sync` after upgrading to get it.
+
+---
+
 ## Match the repository instead of inventing a pattern
 
 ```bash
