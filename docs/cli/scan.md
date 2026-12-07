@@ -169,6 +169,10 @@ blankcut scan waivers     # this app's waivers and where each stands
   force while the team reviews the renewal, so your builds aren't blocked in
   between. A request made earlier than that is refused, with the date from
   which you can renew.
+- You're reminded before a waiver ends: **14 days before** and again in its
+  **last 3 days**, on the support ticket your request was reviewed on, with a
+  notification in Meerkat and an email. No reminder is sent once you've asked
+  for the waiver again.
 
 `blankcut scan waivers` lists the app's waivers: pending, approved, expired,
 rejected and revoked.
