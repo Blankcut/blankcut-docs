@@ -121,7 +121,16 @@ Work most-severe first.
       manager's equivalent) only for a transitive dependency whose parent pins
       it below the fix and has no newer release. Check the parent still works,
       since an override forces a version it never declared.
-3. **Push.** The next build is scanned again, and `blankcut scan` shows the new
+3. **npm's own packages.** A finding whose `paths` start with
+   `usr/local/lib/node_modules/npm/` is in the copy of npm that ships in the
+   Node base image, not in your app, so your lockfile can't move it. Either
+   remove npm from the final stage when the app starts with `node` and doesn't
+   need it (`RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx`),
+   or move it to the newest release there (`RUN npm install -g npm@latest`).
+   The newest npm can still carry a finding with no fix it can use (`tar` is
+   the usual one); removing npm clears those too, and otherwise
+   [a waiver](#when-a-finding-cant-be-fixed-yet) is the answer.
+4. **Push.** The next build is scanned again, and `blankcut scan` shows the new
    result.
 
 !!! tip "Patch the base image in the Dockerfile"
