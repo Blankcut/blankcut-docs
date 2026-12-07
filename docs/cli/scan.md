@@ -79,6 +79,25 @@ finding's `id`, `pkg`, `installed` and `fixed` version, `severity`, the `target`
 it was found in, and its `class`. Open findings also carry `firstSeen` and
 `deadline`.
 
+### Overdue notices
+
+When CRITICAL/HIGH findings with a fix stay open on your apps past their
+fix-by dates, your organization's owners may get a notice: one entry in the
+console's notifications and one email, giving the number of overdue findings
+for each app. It names no packages; `blankcut scan --app <name>` lists them.
+
+Notices are rare on purpose:
+
+- at most **one every three weeks** for an organization, however many
+  vulnerabilities are published in between;
+- at most **two** that count any one finding. After the second, that finding
+  is not raised again.
+
+A notice is a reminder, not the record. Not getting one doesn't mean nothing
+is open: `blankcut scan` and the app's Security section in the console always
+show what is. Whether and when to fix a finding is your decision, and one left
+open is a risk your organization carries. A waived finding is never counted.
+
 ---
 
 ## Fixing findings
