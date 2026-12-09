@@ -225,6 +225,9 @@ blankcut domains records rm example.com --type TXT --name _old-verification
 Records the platform maintains — certificate validation, the records that point
 your domain at its app, and the zone's own nameservers — are read-only.
 
+To send your app's email from the domain, `blankcut email setup` writes the
+email records for you: see [Email from your domain](email.md).
+
 ---
 
 ## Cancel or move a domain away

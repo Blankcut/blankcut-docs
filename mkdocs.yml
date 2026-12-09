@@ -89,6 +89,7 @@ nav:
       - AI spend: cli/spend.md
       - Image scanning: cli/scan.md
       - Domains: cli/domains.md
+      - Email from your domain: cli/email.md
       - Supported stacks: cli/stacks.md
       - Coding agents: cli/agents.md
       - Claude and other AI apps: cli/connector.md

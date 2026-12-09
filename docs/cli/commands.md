@@ -317,6 +317,19 @@ transfer and renewal are charged at cost to your organization's card. See
 | `--zone-file <FILE>` | `transfer dns` | A BIND zone file exported from the current DNS host, for a complete copy. |
 | `--skip-dns-check` | `transfer start` | Start even though the domain's DNS hasn't been copied to Blank Cut. |
 
+### `blankcut email`
+
+Send email from your own domain: through Blank Cut with no email account of your
+own, or through a provider you manage. See [Email from your domain](email.md).
+Every subcommand accepts `--app <APP>` (required) and `--json`.
+
+| Command | Effect |
+|---|---|
+| `blankcut email setup <domain> [--auth --from <address> --name <name>] [--secret <KEY>]` | Set the domain up to send through Blank Cut: DNS records written, verified, then your sign-in emails (`--auth`) and/or a sending key in one of your app's secrets (`--secret`) |
+| `blankcut email status <domain>` | Whether the domain is set up, and its DNS records |
+| `blankcut email smtp` | The SMTP settings your sign-in emails go out through |
+| `blankcut email smtp set --host --user --from --name [--password-stdin]` | Send your sign-in emails through your own SMTP provider |
+
 ---
 
 ## CI key
