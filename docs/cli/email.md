@@ -14,7 +14,7 @@ allows only a few emails an hour and is meant for testing.
 | Sign-in emails | `--auth` | Yes |
 | Email your app sends itself | `--secret RESEND_API_KEY` | Set your provider's key with `blankcut secrets set` |
 
-Requires CLI v0.32.0 or later (`blankcut upgrade`).
+Requires CLI v0.32.0 or later (`blankcut upgrade`; v0.32.1 waits for verification more lightly).
 
 ---
 
