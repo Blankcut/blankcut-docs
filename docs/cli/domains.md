@@ -23,6 +23,13 @@ Moving a domain *out* to another registrar is done in the Meerkat console by a
 signed-in owner. Any member can connect a domain, point it at an app and edit
 its DNS.
 
+**A custom domain needs a production app.** If the app you point a domain at is
+on [Rough Cut](deploy.md#rough-cut-and-production), it moves to production when
+the domain goes live: it gets the full resource envelope, and its billing moves
+to the production rate from your next invoice. Your organization's owners get an
+email when it happens. The move is one-way. The console says so when you pick a
+Rough Cut app for a domain.
+
 ---
 
 ## Buy a domain

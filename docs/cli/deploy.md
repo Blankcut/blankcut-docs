@@ -297,6 +297,9 @@ blankcut promote --app my-app --to-production
 That lifts the resource cap, allows a custom domain, puts deploys through review,
 and moves billing to the production rate, then deploys.
 
+Pointing a [custom domain](domains.md) at a Rough Cut app moves it up the same
+way, on its own, once the domain is live.
+
 ---
 
 ## Your app's address
