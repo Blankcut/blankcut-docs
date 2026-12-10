@@ -83,6 +83,52 @@ The agent guidance in your repository says the same from CLI v0.31.1; run
 
 ---
 
+## Running as more than one copy
+
+An app may run as more than one copy at once. When it's busy, more copies
+start, up to a limit set by your plan, and requests are spread across them;
+when the load drops, the extra copies stop. Each copy is a separate process
+with its own memory and its own local disk. Write your code for more than one
+copy even if the app runs one today: the number can change without a change to
+the code.
+
+Your code needs to meet four requirements:
+
+- **Files the app reads back go to [file storage](storage.md)**, not to local
+  disk. A file on disk is seen only by the copy that wrote it, and only until
+  that copy stops. A temporary file used within one request is fine.
+- **Work that must happen once runs from a [scheduled job](schedule.md)**, not
+  from a timer or scheduler inside the app (`setInterval`, a cron library, a
+  loop in a background thread). Every copy runs its own timers, so three copies
+  would send a nightly email three times. Each run of a scheduled job is one
+  call to one of your app's endpoints, which one copy serves.
+- **Sessions, rate-limit counters, locks and any cache the copies must agree
+  on live in Redis or the database**, not in one process's memory: a user's
+  next request may reach a different copy. Anything that must not be lost
+  belongs in the database.
+- **Startup work is safe to run from two copies at the same moment.**
+  Migrations, seeding and one-time setup either hold a lock while they run or
+  change nothing on a second run. If your repository has the migrations
+  workflow Meerkat adds when an app gets a database
+  (`.github/workflows/migrate.yml`), put schema changes in
+  `supabase/migrations/` and let it apply them on a merge to `main`, instead of
+  running them at startup.
+
+Each copy opens its own database connections, so size your connection pool for
+the most copies the app can run: see the connection limits under [What the
+answers mean](#what-the-answers-mean).
+
+Every copy is metered and billed on its use, the same as the first.
+
+If your app truly can't run as more than one copy, contact support: open a
+ticket on the **Support** page in [Meerkat](https://meerkat.blankcut.com/support)
+saying why, and it stays at one copy.
+
+The agent guidance in your repository says the same from CLI v0.32.6; run
+`blankcut sync` after upgrading to get it.
+
+---
+
 ## Match the repository instead of inventing a pattern
 
 ```bash

@@ -39,6 +39,11 @@ Use these — don't bring your own:
   from the Blank Cut team.
 - Every service runs as a container and must expose a **`/health`** endpoint that
   returns `200` when healthy.
+- Every service must be safe to run as **more than one copy at once**: files in
+  storage, sessions and shared caches in Redis or the database, work that must
+  happen once in a scheduled job, and startup work safe to run from two copies
+  at once. See [Running as more than one
+  copy](context.md#running-as-more-than-one-copy).
 - Declare every environment variable the app needs in **`.env.example`** — that
   file is the allowlist the platform's secret store enforces (see
   [Secrets](secrets.md)).
