@@ -158,7 +158,7 @@ the deploy through, without running `promote` again.
 | `--app <APP>` | Deploy a new version of a registered app. |
 | `--repo <URL>` | Register **and** deploy a repository Meerkat hasn't seen before, in one step. |
 | `--dry-run` | Show the deploy change and which secret keys would change, without writing anything. |
-| `--to-production` | Move a Rough Cut app to production before deploying it (needs `--app`). |
+| `--to-production` | Move a Rough Cut app to production before deploying it (needs `--app`; not with `--dry-run`). |
 | `--model claude\|openai\|gemini` | The model that analyzes the repo. Defaults to `claude`. |
 
 ### Is it live?
@@ -294,8 +294,12 @@ When it's ready, move it up:
 blankcut promote --app my-app --to-production
 ```
 
-That lifts the resource cap, allows a custom domain, puts deploys through review,
-and moves billing to the production rate, then deploys.
+That lifts the resource cap, allows a custom domain and puts deploys through
+review, then deploys the app as production. Billing moves to the production rate
+once that deploy succeeds, and your organization's owners get an email. If the
+deploy fails, the app keeps running as it was and billing waits for the next
+deploy that succeeds (`blankcut promote --app my-app`). The move can't be undone,
+so `--to-production` can't be combined with `--dry-run`.
 
 Pointing a [custom domain](domains.md) at a Rough Cut app moves it up the same
 way, on its own, once the domain is live.
