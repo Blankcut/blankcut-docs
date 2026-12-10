@@ -25,6 +25,29 @@ HIGH <package> <installed> -> <fixed> (<CVE>)
 | `blocked` | The image was built but **not pushed**, so that commit can't deploy. What's running is an older image. The run fails with *image scan blocked the push*. |
 | `error` | The image wasn't checked. Treat that as unknown rather than clean, and re-run the build. |
 
+### When the scan blocks a build
+
+Nothing is down: the app keeps running its last good image. Re-running the
+build doesn't help, because the same code gives the same findings.
+
+1. Run `blankcut scan`. Its **last build** view is the blocked build, with
+   each finding's package, installed version and the version that fixes it.
+2. [Fix each finding](#fixing-findings) in the repository and run your tests.
+3. Push. The new build is scanned, and a clean one is pushed and deploys as
+   usual.
+4. For a finding that can't be fixed yet,
+   [request a waiver](#when-a-finding-cant-be-fixed-yet). The build stays
+   blocked until the Blank Cut team approves it. An approval applies from the
+   next build, so re-run the failed run once `blankcut scan waivers` shows it
+   approved.
+
+Don't get around the scan by editing or skipping its step, pushing an image
+another way, or downgrading a package to make a finding leave the report.
+
+The guidance for coding agents that `blankcut sync` writes into your
+repository (v0.32.5 and later) has the same steps, so an agent working in the
+repository follows them without being told.
+
 ---
 
 ## `blankcut scan`
@@ -132,6 +155,11 @@ Work most-severe first.
    [a waiver](#when-a-finding-cant-be-fixed-yet) is the answer.
 4. **Push.** The next build is scanned again, and `blankcut scan` shows the new
    result.
+
+A finding listed under **Running now** and not under the last build was
+published after the image was built. Nothing in the repository needs to change:
+run the build again (re-run the newest run of the build workflow, or push any
+commit) and the fresh image picks up the fix.
 
 !!! tip "Patch the base image in the Dockerfile"
     Most of what a scanner finds in a fresh app image is stale OS packages in
