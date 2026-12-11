@@ -46,7 +46,13 @@ never reaches the running app, like every other secret.
 ## Connecting
 
 - **Every connection uses TLS.** The server refuses a connection without it, so
-  turn SSL on in your driver or connection string.
+  turn SSL on in your driver or connection string: `DATABASE_URL` does not do
+  it for you, and many drivers connect without TLS unless told to.
+- **Check the certificate against the CA, not the host name.** If your driver
+  or tool verifies the server's certificate, use its "verify CA" mode
+  (`VERIFY_CA` in MySQL's own clients and MySQL Workbench) with the CA file
+  the Blank Cut team gives you. The host-name check ("verify identity") fails,
+  because the certificate does not carry the `*.mysql.blankcut.app` name.
 - **The app's login owns its database.** It has every privilege there, stored
   functions and triggers included, and none anywhere else.
 - **From your own tools**, the database must have been created with `--public`.
