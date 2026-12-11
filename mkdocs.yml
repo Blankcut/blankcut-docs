@@ -85,6 +85,7 @@ nav:
       - Read your environment: cli/context.md
       - Secrets: cli/secrets.md
       - File storage: cli/storage.md
+      - Blank Cut MySQL: cli/mysql.md
       - Scheduled jobs: cli/schedule.md
       - AI spend: cli/spend.md
       - Image scanning: cli/scan.md

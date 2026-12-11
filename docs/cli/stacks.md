@@ -23,6 +23,8 @@ Use these — don't bring your own:
 
 - **PostgreSQL**, preferably **Supabase** (managed per app):
   `blankcut database add`, or `--database` when you onboard or provision.
+- **[Blank Cut MySQL](mysql.md)** (MySQL 8.4) for an app that needs MySQL:
+  `blankcut database add --engine mysql`, set up by the Blank Cut team for now.
 - **Redis** (in-cluster per app): `blankcut redis enable`.
 - **File storage** for images, video and uploads:
   [`blankcut storage add`](storage.md).

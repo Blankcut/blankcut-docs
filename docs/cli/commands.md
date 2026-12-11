@@ -207,14 +207,28 @@ Every subcommand except the local `sync-example` takes `--app <APP>`. See
 
 ## Backing services
 
-### `blankcut database add --app <APP>`
+### `blankcut database add --app <APP> [--engine postgres|mysql]`
 
-Add a dedicated managed Postgres to an app created without one. Meerkat creates
-the database, puts its connection details in the app's secrets (`DATABASE_URL`,
-`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`) and runs the
-app's migrations. It takes a few minutes and carries on after the command
-returns. Safe to run speculatively: an app that already has a database is
-refused, never replaced.
+Add a database to an app created without one.
+
+- `--engine postgres` (the default) adds a dedicated managed Postgres. Meerkat
+  creates the database, puts its connection details in the app's secrets
+  (`DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+  `SUPABASE_SERVICE_ROLE_KEY`) and runs the app's migrations. It takes a few
+  minutes.
+- `--engine mysql` adds a [Blank Cut MySQL](mysql.md) database (MySQL 8.4),
+  `--size starter` (1 GB memory) or `--size standard` (2 GB, the default), and
+  `--public` to reach it from your own tools as well as from the app. It takes
+  about 15 minutes. The Blank Cut team sets these up for now.
+
+Either carries on after the command returns. Safe to run speculatively: an app
+that already has a database is refused, never replaced.
+
+### `blankcut database status --app <APP>`
+
+Show whether the app has a database. For Blank Cut MySQL it prints the state
+(`being created`, `available`) and the host, port, database and user to connect
+with; the password stays in the app's secrets.
 
 ### `blankcut redis enable|disable|reset --app <APP>`
 
