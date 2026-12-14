@@ -48,17 +48,29 @@ never reaches the running app, like every other secret.
 - **Every connection uses TLS.** The server refuses a connection without it, so
   turn SSL on in your driver or connection string: `DATABASE_URL` does not do
   it for you, and many drivers connect without TLS unless told to.
-- **Check the certificate against the CA, not the host name.** If your driver
-  or tool verifies the server's certificate, use its "verify CA" mode
-  (`VERIFY_CA` in MySQL's own clients and MySQL Workbench) with the CA file
-  the Blank Cut team gives you. The host-name check ("verify identity") fails,
-  because the certificate does not carry the `*.mysql.blankcut.app` name.
+- **Verify the certificate with the CA file,**
+  [`blankcut-mysql-ca.pem`](blankcut-mysql-ca.pem). Drivers and tools don't
+  trust it until you give it to them.
+- **For the full check, connect to the TLS name.** The certificate carries the
+  database's TLS name, which `blankcut database status` prints, and not
+  `my-app.mysql.blankcut.app`. Connected to the TLS name, use "verify
+  identity" (`VERIFY_IDENTITY` in MySQL's own clients, "Require and Verify
+  Identity" in MySQL Workbench), which checks the host name as well as the CA.
+  Connected to `my-app.mysql.blankcut.app`, only "verify CA" (`VERIFY_CA`)
+  passes, and it proves less: that the certificate comes from the CA, not that
+  it is your database's.
 - **The app's login owns its database.** It has every privilege there, stored
   functions and triggers included, and none anywhere else.
 - **From your own tools**, the database must have been created with `--public`.
-  `blankcut database status` prints the host, port, database and user; the
-  password is in the app's secrets as `MYSQL_PASSWORD` (`blankcut secrets pull`
-  writes it to a local `.env` you can read).
+  `blankcut database status` prints the host, the TLS name, the port, database
+  and user; the password is in the app's secrets as `MYSQL_PASSWORD`
+  (`blankcut secrets pull` writes it to a local `.env` you can read). With
+  MySQL's own client:
+
+    ```bash
+    mysql --host <TLS name> --port 3306 --user app --password \
+      --ssl-mode=VERIFY_IDENTITY --ssl-ca=blankcut-mysql-ca.pem my_app
+    ```
 
 ## Running as more than one copy
 
