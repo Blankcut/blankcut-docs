@@ -17,6 +17,7 @@ can't, ask us and we'll create it for you.
 | `--size starter` | 1 GB of memory. |
 | `--size standard` | 2 GB of memory. The default. |
 | `--public` | Reachable from the internet as well as from the app, for tools such as MySQL Workbench. Without it, only the app can reach it. |
+| `--database <name>` | The database's name, when it should not be the app's: a database moved from elsewhere keeps its own, which its views and your tools may name. Lowercase letters, digits and `_`, starting with a letter. Needs CLI v0.34.0 or later. |
 
 ---
 
@@ -36,7 +37,7 @@ Once the database is available, its settings are in the app's secrets:
 | `DATABASE_URL` | `mysql://app:…@my-app.mysql.blankcut.app:3306/my_app` |
 | `MYSQL_HOST` | `my-app.mysql.blankcut.app` |
 | `MYSQL_PORT` | `3306` |
-| `MYSQL_DATABASE` | The app's database: its name with `-` written as `_`. |
+| `MYSQL_DATABASE` | The app's database: its name with `-` written as `_`, or the name given with `--database`. |
 | `MYSQL_USER` | `app` |
 | `MYSQL_PASSWORD` | Generated for the app. Never printed by the CLI. |
 
