@@ -6,6 +6,9 @@ night's deploy fail?"* or *"which secrets does `my-app` have set?"*, with no CLI
 install. The same connector works in Claude Code and in any other AI app that
 supports remote MCP servers with sign-in, such as Cursor and Codex.
 
+In Claude, it is listed in the connector directory:
+**[claude.ai/directory/blankcut](https://claude.ai/directory/blankcut)**.
+
 The connector's address is:
 
 ```text
@@ -22,21 +25,21 @@ or in the console.
 
 === "Claude (web, desktop, mobile)"
 
-    1. On claude.ai or in the desktop app, open **Customize → Connectors**,
-       choose **Add**, then **Add custom connector**.
-    2. Name it `Blank Cut`, paste `https://agent.blankcut.com/mcp` as the URL
-       and choose **Continue**. Keep the sign-in settings Claude marks
-       **Detected**, then choose **Add**.
-    3. Choose **Connect**. A Blank Cut sign-in page opens; sign in, pick the
+    1. Open Blank Cut in Claude's connector directory:
+       [claude.ai/directory/blankcut](https://claude.ai/directory/blankcut).
+       You can also find it by searching for "Blank Cut" in the directory.
+    2. Choose **Connect**. A Blank Cut sign-in page opens; sign in, pick the
        organization, and approve.
 
-    Once added, the connector works in the mobile apps too. Custom connectors
-    work on every Claude plan; the Free plan allows one.
+    Once connected, it works in the mobile apps too.
 
-    On a Team or Enterprise plan, an Owner adds it once for the whole
-    organization, under **Organization settings → Connectors → Add → Custom →
-    Web**. Each member then finds it under **Customize → Connectors** and
-    chooses **Connect** to sign in with their own Blank Cut account.
+    On a Team or Enterprise plan, an Owner may need to add it for the
+    organization first, under **Organization settings → Connectors**. Each
+    member then chooses **Connect** to sign in with their own Blank Cut account.
+
+    You can also add it by its address instead: **Customize → Connectors →
+    Add → Add custom connector**, with `https://agent.blankcut.com/mcp` as the
+    URL.
 
 === "Claude Code"
 
