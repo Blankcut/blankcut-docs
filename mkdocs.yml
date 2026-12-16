@@ -87,6 +87,7 @@ nav:
       - File storage: cli/storage.md
       - Blank Cut MySQL: cli/mysql.md
       - Scheduled jobs: cli/schedule.md
+      - Claude and OpenAI from your app: cli/ai-providers.md
       - AI spend: cli/spend.md
       - Image scanning: cli/scan.md
       - Domains: cli/domains.md
